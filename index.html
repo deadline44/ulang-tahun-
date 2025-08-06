@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Birthday Surprise</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: white;
+      font-family: sans-serif;
+      overflow: hidden;
+    }
+    .slide {
+      display: none;
+      width: 100vw;
+      height: 100vh;
+      position: absolute;
+      top: 0;
+      left: 0;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .slide.active {
+      display: flex;
+    }
+    button {
+      padding: 1em 2em;
+      font-size: 1.5em;
+      margin-top: 20px;
+    }
+    .typing {
+      width: 80%;
+      font-size: 1.2em;
+      white-space: pre-wrap;
+      text-align: center;
+    }
+    .bubble {
+      position: absolute;
+      font-size: 2em;
+      animation: floatUp 6s linear infinite;
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Slide 1 -->
+  <div class="slide active" id="slide1">
+    <h1>🎉 Selamat Datang 🎉</h1>
+    <button id="openBtn">BUKAA SAYANGG🥺🥺</button>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide" id="slide2">
+    <div class="typing" id="typeMessage"></div>
+    <button id="nextBtn">Next</button>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide" id="slide3">
+    <div id="envelope">🤍📩🤍</div>
+    <p>pencet dong AMPLOP NYA 🙏🙁🙁</p>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide" id="slide4">
+    <h1>🎂🎈🎁 SEMANGAT YA SAYANGGG 💖💖</h1>
+  </div>
+
+  <script>
+    const slide1 = document.getElementById('slide1');
+    const slide2 = document.getElementById('slide2');
+    const slide3 = document.getElementById('slide3');
+    const slide4 = document.getElementById('slide4');
+    const openBtn = document.getElementById('openBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const typeTarget = document.getElementById('typeMessage');
+    const envelope = document.getElementById('envelope');
+
+    const fullText = `HALLOOO. Ada yg nambah tuaa iehhh😆😆. hehehee. 
+semangatt yaaa sekarang harii kelahiran kamuhh😃😃.
+oh iya ya semoga di hari kelahirannya kamu ini menjadi berkah dan barokah yaa.
+jangan lupa. bersyukur umur nya udah dipanjangin 💐💐.
+oh iya yaa janji aku udaa selesai. yaa 😝.
+maafin aku cuman bisa bikin kaya gini😞🙁. ga bisa ngasih hadiah
+
+HAPPY BIRTHDAY SAYANGGG🥳🥳`;
+
+    function showSlide(slide) {
+      document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+      slide.classList.add('active');
+    }
+
+    openBtn.addEventListener('click', () => {
+      showSlide(slide2);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      showSlide(slide3);
+    });
+
+    envelope.addEventListener('click', () => {
+      showSlide(slide4);
+    });
+
+    // Typing effect
+    let index = 0;
+    function typeText() {
+      if (index < fullText.length) {
+        typeTarget.textContent += fullText.charAt(index);
+        index++;
+        setTimeout(typeText, 40);
+      }
+    }
+
+    // Mulai efek ketik saat masuk ke slide 2
+    const observer = new MutationObserver(() => {
+      if (slide2.classList.contains('active')) {
+        typeTarget.textContent = '';
+        index = 0;
+        typeText();
+      }
+    });
+    observer.observe(slide2, { attributes: true });
+
+    // Bubble emoji effect (slide 1 & 4)
+    const emojis = ['🤍', '🎈', '🎂', '🥳', '💖'];
+    function createBubble() {
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      bubble.style.left = Math.random() * 100 + 'vw';
+      bubble.style.bottom = '0';
+      document.body.appendChild(bubble);
+      setTimeout(() => {
+        bubble.remove();
+      }, 6000);
+    }
+
+    // Bubble hanya muncul di slide 1 dan 4
+    setInterval(() => {
+      const active = document.querySelector('.slide.active');
+      if (active === slide1 || active === slide4) {
+        createBubble();
+      }
+    }, 300);
+  </script>
+</body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
